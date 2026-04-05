@@ -1,10 +1,5 @@
 # Tailwind Traders – Azure Application Migration Plan
 
-**Course:** CST 8913 – Cloud Migration  
-**Lab:** Week 11 – Application Migration  
-**Student:** ____________________  
-**Date:** ____________________
-
 ---
 
 # Scenario Overview
@@ -20,7 +15,7 @@ Tailwind Traders is preparing to migrate a **3-tier on-premises application** to
 - Additional components:
   - Nightly backups
   - Firewall rules
-  - Strict 1-hour downtime window
+  - Strict one (01) hour downtime window
 
 ---
 
@@ -29,7 +24,7 @@ Tailwind Traders is preparing to migrate a **3-tier on-premises application** to
 ## Discovery Method
 
 **Selected Approach:** Hybrid discovery (Agentless + Agent-based)
-
+As shown in the tooling workflow diagram, from the course, as we have VMWARE infra we will need to install Azure migrate assessment appliance for VMware, and we will deploy service map agent on SQL server to check latency info; 
 - **Agentless discovery**
   - VMware servers (WEB01, WEB02, APP01)
   - Faster deployment
@@ -55,9 +50,9 @@ Tailwind Traders is preparing to migrate a **3-tier on-premises application** to
 ## Required Credentials
 
 ### Software Inventory
-- Windows administrator credentials
-- WMI access
-- Remote registry permissions
+- Windows administrator credentials; because it need to query information from WMI, registry and other server application information that need administrator access.
+- WMI access (allows you to query and manage system information)
+- Remote registry permissions as the regitry contains many information about the server operating system but also application installed.
 
 ### SQL Discovery
 - SQL read-only account
@@ -85,14 +80,14 @@ Tailwind Traders is preparing to migrate a **3-tier on-premises application** to
 
 Reason:
 - Application is business critical.
-- Strict uptime requirements exist.
+- Strict uptime requirements exist, the company gave an one hour downtime limit.
 
 ---
 
 ## Target Region and Performance History
 
 - **Target Region:** Canada Central
-- **Performance History:** 1 month
+- **Performance History:** 1 month, by using the poweshell script for agentless analyze of servers dependencies.
 
 ---
 
@@ -318,18 +313,3 @@ Migration waves reduce risk by respecting dependencies and validating each layer
 | Wave 2 | APP01 | Depends on web tier |
 | Wave 3 | SQL01 | Highest risk component |
 
----
-
-# Conclusion
-
-Using Azure Migrate methodology:
-
-- Discovery completed using hybrid tooling
-- Performance-based assessments optimized sizing
-- Dependencies validated successfully
-- Migration waves minimize risk
-- Downtime requirements satisfied
-
-Tailwind Traders can migrate its 3-tier application securely and efficiently to Azure.
-
----
